@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App – Notes Management Dashboard</title>
+  <meta name="description" content="A modern notes manager with categories, pins, favorites, search and dark mode.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+    <div class="brand"><span class="logo">✎</span><span>Notes</span></div>
+    <button class="btn primary block" id="newBtn">＋ New note</button>
+
+    <nav class="nav" aria-label="Views">
+      <button class="nav-item active" data-view="all"><span>🗂️ All notes</span><b id="cntAll">0</b></button>
+      <button class="nav-item" data-view="pinned"><span>📌 Pinned</span><b id="cntPinned">0</b></button>
+      <button class="nav-item" data-view="fav"><span>⭐ Favorites</span><b id="cntFav">0</b></button>
+    </nav>
+
+    <p class="side-title">Categories</p>
+    <nav class="nav" id="catList" aria-label="Categories"></nav>
+
+    <div class="side-foot">
+      <button class="nav-item" id="themeBtn"><span id="themeLabel">🌙 Dark mode</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="search">
+        <span>🔍</span>
+        <input type="search" id="search" placeholder="Search by title or content…" aria-label="Search notes">
+      </div>
+      <select id="sort" aria-label="Sort notes">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </header>
+
+    <section class="head">
+      <div>
+        <h1 id="pageTitle">All notes</h1>
+        <p class="sub" id="countText">0 notes</p>
+      </div>
+      <div class="total" title="Total notes saved"><b id="totalCount">0</b><span>total</span></div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Add / edit modal -->
+  <div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="dialog" id="noteForm" novalidate>
+      <h2 id="modalTitle">New note</h2>
+      <label>Title
+        <input type="text" id="title" maxlength="80" placeholder="Give your note a title">
+        <small class="err" id="titleErr"></small>
+      </label>
+      <label>Description
+        <textarea id="desc" rows="6" placeholder="Write your note here…"></textarea>
+        <small class="err" id="descErr"></small>
+      </label>
+      <div class="row">
+        <label>Category
+          <select id="category"></select>
+        </label>
+        <div class="label">Color
+          <div class="swatches" id="swatches"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save note</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="dialog small">
+      <h2 id="confirmTitle">Delete this note?</h2>
+      <p class="sub" id="confirmText">This can't be undone.</p>
+      <div class="actions">
+        <button class="btn ghost" id="noDel">Keep note</button>
+        <button class="btn danger" id="yesDel">Delete note</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
